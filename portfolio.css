@@ -322,6 +322,26 @@ h2 { font-size: clamp(3.3rem, 7.4vw, 6rem); line-height: .98; letter-spacing: -.
 .project-row h3 { font: 400 clamp(1.7rem, 3.05vw, 2.5rem)/1.1 var(--display); }
 .project-row > p:last-child { color: var(--secondary); }
 
+.creative-lab { padding-top: 0; }
+.creative-campaign {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  padding: clamp(1.2rem, 4.2vw, 3.75rem);
+  background: #261d1a; color: #fff7eb;
+}
+.creative-poster { width: min(100%, 36rem); justify-self: center; }
+.creative-poster img { width: 100%; }
+.creative-copy h3 {
+  font: 400 clamp(2.65rem, 5.1vw, 4.8rem)/.98 var(--display);
+  letter-spacing: -.035em; margin-bottom: clamp(1.3rem, 3vw, 2.6rem);
+}
+.creative-brief > div { border-top: 1px solid #8a7565; padding-block: .85rem; }
+.creative-brief dt { font-weight: 650; margin-bottom: .3rem; color: #ffe3a5; }
+.creative-brief dd { max-width: 40ch; }
+@media (max-width: 46rem) {
+  .creative-campaign { grid-template-columns: minmax(0, 1fr); }
+}
+
 .interests { padding-top: 0; }
 .interests h2 em { color: var(--blue); }
 .interest { padding: clamp(1.45rem, 5vw, 4.3rem); }
