@@ -358,6 +358,7 @@ h2 { font-size: clamp(3.3rem, 7.4vw, 6rem); line-height: .98; letter-spacing: -.
 .creative-brief > div { border-top: 1px solid var(--rule); padding-block: .7rem; }
 .creative-brief dt { font-weight: 650; margin-bottom: .3rem; color: var(--blue); }
 .creative-brief dd { max-width: 43ch; }
+.creative-brief dd p + p { margin-top: .65em; }
 .creative-tile[open] .creative-project { font-size: .9rem; }
 .creative-tile[open] .creative-copy { margin-top: .85rem; }
 .creative-tile[open] .creative-detail-poster { display: none; }
