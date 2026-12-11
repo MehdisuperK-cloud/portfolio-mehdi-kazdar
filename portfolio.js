@@ -133,6 +133,60 @@
     if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
 
+  const creativeGallery = document.querySelector('.creative-gallery');
+  const creativeStrip = creativeGallery.querySelector('.creative-strip');
+  const creativeControls = creativeGallery.querySelector('.creative-controls');
+  const previousPoster = creativeControls.querySelector('.creative-prev');
+  const nextPoster = creativeControls.querySelector('.creative-next');
+  const creativeDialog = document.querySelector('.creative-dialog');
+  const creativeDialogContent = creativeDialog.querySelector('.creative-dialog-content');
+  let selectedPoster = null;
+
+  function updateGalleryControls() {
+    const overflow = creativeStrip.scrollWidth - creativeStrip.clientWidth;
+    creativeControls.hidden = overflow < 3;
+    previousPoster.disabled = creativeStrip.scrollLeft < 3;
+    nextPoster.disabled = creativeStrip.scrollLeft >= overflow - 3;
+  }
+
+  function scrollGallery(direction) {
+    creativeStrip.scrollBy({
+      left: direction * creativeStrip.clientWidth * .82,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    });
+  }
+
+  previousPoster.addEventListener('click', () => scrollGallery(-1));
+  nextPoster.addEventListener('click', () => scrollGallery(1));
+  creativeStrip.addEventListener('scroll', updateGalleryControls, { passive: true });
+  window.addEventListener('resize', updateGalleryControls);
+  updateGalleryControls();
+
+  if (typeof creativeDialog.showModal === 'function') {
+    creativeStrip.querySelectorAll('.creative-tile-trigger').forEach(trigger => {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+    });
+
+    creativeStrip.addEventListener('click', event => {
+      const trigger = event.target.closest('.creative-tile-trigger');
+      if (!trigger) return;
+      event.preventDefault();
+
+      const project = trigger.nextElementSibling.cloneNode(true);
+      project.querySelector('h3').id = 'creative-dialog-title';
+      selectedPoster = trigger;
+      creativeDialogContent.replaceChildren(project);
+      creativeDialog.showModal();
+      creativeDialog.scrollTop = 0;
+    });
+
+    creativeDialog.addEventListener('close', () => {
+      creativeDialogContent.replaceChildren();
+      selectedPoster?.focus({ preventScroll: true });
+      selectedPoster = null;
+    });
+  }
+
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {

@@ -301,30 +301,51 @@
     </section>
 
     <section class="creative-lab section-pad" id="creative-lab" aria-labelledby="creative-lab-titre">
-      <div class="shell">
-        <div class="section-heading">
+      <div class="shell creative-gallery">
+        <div class="creative-intro">
           <h2 id="creative-lab-titre" lang="en">My Creative Lab</h2>
-          <p>Je m’invente des briefs publicitaires et je leur donne forme avec l’IA. Chaque campagne est fictive, du brief à l’affiche finale.</p>
-        </div>
-        <article class="creative-campaign" aria-labelledby="set-you-free-titre">
-          <figure class="creative-poster">
-            <img src="./assets/creative-lab-ill-set-you-free.webp" alt="Un décapsuleur à la tribune, face à une assemblée de bouteilles encore capsulées." width="1122" height="1402" loading="lazy" decoding="async">
-          </figure>
-          <div class="creative-copy">
-            <h3 id="set-you-free-titre" lang="en">I’ll set you free.</h3>
-            <dl class="creative-brief">
-              <div>
-                <dt>Le brief</dt>
-                <dd>Imaginer une pub pour un décapsuleur et rendre mémorable un geste qu’on fait sans y penser. Ouvrir une bouteille.</dd>
-              </div>
-              <div>
-                <dt>Le parti pris</dt>
-                <dd>Un décapsuleur à la tribune, des bouteilles encore capsulées dans le public. Sa promesse de les libérer ressemble à un grand discours, alors qu’il lui suffit d’un petit geste.</dd>
-              </div>
-            </dl>
+          <p>Des campagnes fictives que j’imagine et crée avec l’IA, du brief à l’affiche.</p>
+          <div class="creative-controls" hidden>
+            <button class="creative-prev" type="button" aria-label="Affiches précédentes" aria-controls="creative-strip"><span class="link-arrow" aria-hidden="true"></span></button>
+            <button class="creative-next" type="button" aria-label="Affiches suivantes" aria-controls="creative-strip"><span class="link-arrow" aria-hidden="true"></span></button>
           </div>
-        </article>
+        </div>
+        <ul class="creative-strip" id="creative-strip" role="list" aria-label="Affiches de My Creative Lab">
+          <li>
+            <details class="creative-tile">
+              <summary class="creative-tile-trigger">
+                <span class="creative-thumbnail"><img src="./assets/creative-lab-ill-set-you-free.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async"></span>
+                <span class="creative-tile-title" lang="en">I’ll set you free.</span>
+                <span class="creative-tile-action">Voir l’affiche et le brief</span>
+              </summary>
+              <div class="creative-project">
+                <figure class="creative-detail-poster">
+                  <img src="./assets/creative-lab-ill-set-you-free.webp" alt="Un décapsuleur à la tribune, face à une assemblée de bouteilles encore capsulées." width="1122" height="1402" loading="lazy" decoding="async">
+                </figure>
+                <div class="creative-copy">
+                  <h3 lang="en">I’ll set you free.</h3>
+                  <dl class="creative-brief">
+                    <div>
+                      <dt>Le brief</dt>
+                      <dd>Imaginer une pub pour un décapsuleur et rendre mémorable un geste qu’on fait sans y penser. Ouvrir une bouteille.</dd>
+                    </div>
+                    <div>
+                      <dt>Le parti pris</dt>
+                      <dd>Un décapsuleur à la tribune, des bouteilles encore capsulées dans le public. Sa promesse de les libérer ressemble à un grand discours, alors qu’il lui suffit d’un petit geste.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </details>
+          </li>
+        </ul>
       </div>
+      <dialog class="creative-dialog" aria-labelledby="creative-dialog-title">
+        <form class="creative-dialog-bar" method="dialog">
+          <button type="submit" autofocus>Fermer <span aria-hidden="true">×</span></button>
+        </form>
+        <div class="creative-dialog-content"></div>
+      </dialog>
     </section>
 
     <section class="interests section-pad" id="passions" aria-labelledby="passions-titre">
