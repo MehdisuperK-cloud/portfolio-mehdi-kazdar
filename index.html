@@ -302,13 +302,9 @@
 
     <section class="creative-lab section-pad" id="creative-lab" aria-labelledby="creative-lab-titre">
       <div class="shell creative-gallery">
-        <div class="creative-intro">
+        <div class="section-heading creative-intro">
           <h2 id="creative-lab-titre" lang="en">My Creative Lab</h2>
           <p>Des campagnes fictives que j’imagine et crée avec l’IA, du brief à l’affiche.</p>
-          <div class="creative-controls" hidden>
-            <button class="creative-prev" type="button" aria-label="Affiches précédentes" aria-controls="creative-strip"><span class="link-arrow" aria-hidden="true"></span></button>
-            <button class="creative-next" type="button" aria-label="Affiches suivantes" aria-controls="creative-strip"><span class="link-arrow" aria-hidden="true"></span></button>
-          </div>
         </div>
         <ul class="creative-strip" id="creative-strip" role="list" aria-label="Affiches de My Creative Lab">
           <li>
@@ -345,6 +341,10 @@
             </details>
           </li>
         </ul>
+        <div class="creative-controls" hidden>
+          <button class="creative-prev" type="button" aria-label="Affiches précédentes" aria-controls="creative-strip"><span class="link-arrow" aria-hidden="true"></span></button>
+          <button class="creative-next" type="button" aria-label="Affiches suivantes" aria-controls="creative-strip"><span class="link-arrow" aria-hidden="true"></span></button>
+        </div>
       </div>
       <dialog class="creative-dialog" aria-labelledby="creative-dialog-title">
         <form class="creative-dialog-bar" method="dialog">

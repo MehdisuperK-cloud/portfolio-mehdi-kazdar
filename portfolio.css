@@ -323,14 +323,9 @@ h2 { font-size: clamp(3.3rem, 7.4vw, 6rem); line-height: .98; letter-spacing: -.
 .project-row > p:last-child { color: var(--secondary); }
 
 .creative-lab { padding-top: 0; padding-bottom: clamp(3.2rem, 6.6vw, 6.2rem); }
-.creative-gallery {
-  display: grid; grid-template-columns: minmax(12rem, .52fr) minmax(0, 1fr); align-items: center;
-  gap: clamp(1.35rem, 5vw, 5rem); padding-block: clamp(1.35rem, 4vw, 3rem);
-  border-block: 1px solid var(--rule);
-}
-.creative-intro h2 { font-size: clamp(3rem, 5.2vw, 5.4rem); text-wrap: wrap; }
-.creative-intro p { max-width: 35ch; margin-top: .85rem; color: var(--secondary); }
-.creative-controls:not([hidden]) { display: flex; gap: .5rem; margin-top: 1rem; }
+.creative-intro { display: block; margin-bottom: clamp(1.25rem, 3.4vw, 2.25rem); }
+.creative-intro p { max-width: 62ch; margin-top: .7rem; }
+.creative-controls:not([hidden]) { display: flex; justify-content: end; gap: .5rem; margin-top: .65rem; }
 .creative-controls button, .creative-dialog-bar button {
   min-width: 44px; min-height: 44px; padding-inline: .75rem;
   font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer;
@@ -384,9 +379,7 @@ html:has(.creative-dialog[open]) { overflow: hidden; }
 .creative-dialog .creative-brief > div { border-color: #8a7565; }
 .creative-dialog .creative-brief dt { color: #ffe3a5; }
 @media (max-width: 46rem) {
-  .creative-gallery, .creative-dialog .creative-project { grid-template-columns: minmax(0, 1fr); }
-  .creative-intro p { margin-top: .6rem; }
-  .creative-dialog .creative-project { align-items: start; }
+  .creative-dialog .creative-project { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
 .interests { padding-top: 0; }
